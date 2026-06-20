@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE `team` ADD COLUMN `logo` VARCHAR(191) NULL,
+    MODIFY `league` VARCHAR(191) NULL;

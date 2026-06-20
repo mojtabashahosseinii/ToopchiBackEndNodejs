@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE `userreward` ADD COLUMN `loose` INTEGER NOT NULL DEFAULT 0,
+    ADD COLUMN `looseCup` INTEGER NOT NULL DEFAULT 0;

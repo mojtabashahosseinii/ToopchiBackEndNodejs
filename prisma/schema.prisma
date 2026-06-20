@@ -1,0 +1,197 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+   binaryTargets = ["native", "darwin-arm64"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+} 
+
+model Profile {
+  id     Int     @id @default(autoincrement())
+  birthdate DateTime
+  team      String
+  logoUrl   String
+  balance   Int @default(0)
+  points    Int @default(0)
+  leageId Int?
+  level Int @default(0)
+  leage   Leage?    @relation(fields: [leageId], references: [id])
+  friends Json @default("[]")
+  user   User    @relation(fields: [userId], references: [id])
+  userId Int     @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  phone     String   @unique
+  code      String  
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  profile Profile?
+  logo Logo?
+  cart Cart[]
+  userReward UserReward?
+  userFormation UserFormation?
+  
+  status    String   @default("free")
+  wsId      String?  
+  refCode   String    @unique
+  
+  refedNum   Int
+  
+}
+
+model Team {
+  id       Int      @id @default(autoincrement())
+  name     String
+  leage   String?
+  logo   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  players  Player[]
+}
+
+model Player {
+  id           Int      @id @default(autoincrement())
+  name         String
+  session      String
+  serial       String @default("")
+  qrCode       String @default("")
+  teamId       Int?
+  nationality  String
+  isNationality Boolean
+  color        String @default("red")
+  type         String @default("LEGENDARY")
+  defence      Int @default(0)
+  attack       Int @default(0)
+  overal       Int @default(0)
+  control      Int @default(0)
+  imgUrl       String
+  position     String @default("MIDFIELDER")
+  createdAt DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  Team         Team?    @relation(fields: [teamId], references: [id])
+  cart Cart[]
+}
+
+
+model Logo{
+  id       Int      @id @default(autoincrement())
+  color    String
+  border   Int
+  logo     String
+  user   User    @relation(fields: [userId], references: [id])
+  userId Int     @unique
+}
+
+model Cart{
+  id       Int      @id @default(autoincrement())
+  user   User?    @relation(fields: [userId], references: [id])
+  userId Int?     
+  serial String
+  player   Player    @relation(fields: [playerId], references: [id])
+  playerId Int     
+  cost Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  isDollar  Int
+  HMDollar  Int
+}
+
+model exchange{
+  id       Int      @id @default(autoincrement())
+  userId Int?     
+  serial String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  payment  Int
+  HMDollar  Int
+}
+
+model Formation{
+  id       Int      @id @default(autoincrement())
+  name String
+  position Json
+}
+
+model DailyReward{
+   id       Int      @id @default(autoincrement())
+   day Int
+   reward Int
+}
+
+model UserReward{
+  id       Int      @id @default(autoincrement())
+  user   User    @relation(fields: [userId], references: [id])
+  userId Int     @unique
+  lastReward DateTime @updatedAt
+  day Int @default(0)
+  game Int @default(0)
+  win Int @default(0)
+  loose Int @default(0)
+  gameCup Int @default(0)
+  winCup Int @default(0)
+  looseCup Int @default(0)
+}
+
+model UserFormation{
+  id     Int     @id @default(autoincrement())
+  user   User    @relation(fields: [userId], references: [id])
+  userId Int     @unique
+  position Json
+  title  String
+}
+
+model shopProduct {
+  id       Int      @id @default(autoincrement())
+  name String
+  cost Int @default(400)
+  precent Json 
+  discount Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model LeageBase {
+  id       Int      @id @default(autoincrement())
+  name String
+  level Int @default(0)
+  count Int @default(30)
+  upCound Int @default(3)
+  downCound Int @default(6)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  reward Json
+  leage Leage[]
+}
+
+
+model Leage{
+  id       Int      @id @default(autoincrement())
+  cost Int @default(400)
+  points Json 
+  players Profile[]  
+  status String @default("runing")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  leageBase   LeageBase    @relation(fields: [leageBaseId], references: [id])
+  leageBaseId Int    
+}
+
+
+
+
+

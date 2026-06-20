@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE `player` MODIFY `serial` VARCHAR(191) NOT NULL DEFAULT '',
+    MODIFY `qrCode` VARCHAR(191) NOT NULL DEFAULT '';
